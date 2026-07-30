@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Café </title>
+<link rel="stylesheet" href="style (6).css">
+</head>
+<body>
+
+<div class="form-container">
+  <h1> Campus Café</h1>
+  <p class="subtitle">Online Food Ordering System</p>
+
+  <form id="orderForm" novalidate>
+
+    <!-- Customer Information -->
+    <fieldset>
+      <legend>Customer Information</legend>
+
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name">
+        <span class="error" id="err-fullName"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email">
+        <span class="error" id="err-email"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="text" id="phone" name="phone" placeholder="Enter your phone number">
+        <span class="error" id="err-phone"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="studentId">Student ID</label>
+        <input type="text" id="studentId" name="studentId" placeholder="e.g. 23-12345-1">
+        <span class="error" id="err-studentId"></span>
+      </div>
+
+      <div class="form-group">
+        <label>Gender</label>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="gender" value="Male"> Male</label>
+          <label class="radio-label"><input type="radio" name="gender" value="Female"> Female</label>
+        </div>
+        <span class="error" id="err-gender"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="department">Department</label>
+        <select id="department" name="department">
+          <option value="">-- Select Department --</option>
+          <option value="CSE">CSE</option>
+          <option value="EEE">EEE</option>
+          <option value="BBA">BBA</option>
+          <option value="English">English</option>
+          <option value="Other">Other</option>
+        </select>
+        <span class="error" id="err-department"></span>
+      </div>
+    </fieldset>
+
+    <!-- Food Selection -->
+    <fieldset>
+      <legend>Food Selection</legend>
+
+      <div class="food-grid">
+        <label class="food-item">
+          <input type="checkbox" name="food" value="Burger" data-price="5">
+          <span class="food-name"> Burger</span>
+          <span class="food-price">$5</span>
+        </label>
+
+        <label class="food-item">
+          <input type="checkbox" name="food" value="Pizza" data-price="8">
+          <span class="food-name"> Pizza</span>
+          <span class="food-price">$8</span>
+        </label>
+
+        <label class="food-item">
+          <input type="checkbox" name="food" value="Sandwich" data-price="4">
+          <span class="food-name"> Sandwich</span>
+          <span class="food-price">$4</span>
+        </label>
+
+        <label class="food-item">
+          <input type="checkbox" name="food" value="French Fries" data-price="3">
+          <span class="food-name"> French Fries</span>
+          <span class="food-price">$3</span>
+        </label>
+
+        <label class="food-item">
+          <input type="checkbox" name="food" value="Coffee" data-price="2">
+          <span class="food-name"> Coffee</span>
+          <span class="food-price">$2</span>
+        </label>
+
+        <label class="food-item">
+          <input type="checkbox" name="food" value="Cold Drink" data-price="2">
+          <span class="food-name"> Cold Drink</span>
+          <span class="food-price">$2</span>
+        </label>
+      </div>
+      <span class="error" id="err-food"></span>
+
+      <div class="form-group">
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" name="quantity" min="1" placeholder="Enter quantity">
+        <span class="error" id="err-quantity"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="instructions">Special Instructions (optional)</label>
+        <textarea id="instructions" name="instructions" rows="3" placeholder="Any special requests..."></textarea>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="btn-order">Place Order</button>
+  </form>
+
+  <!-- Order Result -->
+  <div id="orderResult" class="order-result hidden"></div>
+
+</div>
+
+<script src="script(5).js"></script>
+</body>
+</html>

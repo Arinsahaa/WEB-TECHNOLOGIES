@@ -1,0 +1,251 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6f4e37 0%, #c08552 50%, #f2c299 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+}
+
+.form-container {
+  background: #fffaf5;
+  width: 100%;
+  max-width: 650px;
+  border-radius: 16px;
+  padding: 35px 40px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+h1 {
+  text-align: center;
+  color: #6f4e37;
+  font-size: 2.2rem;
+}
+
+.subtitle {
+  text-align: center;
+  color: #a67c52;
+  margin-bottom: 25px;
+  font-style: italic;
+}
+
+fieldset {
+  border: 2px solid #e8d5c0;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+legend {
+  padding: 0 10px;
+  font-weight: bold;
+  color: #6f4e37;
+  font-size: 1.1rem;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: #4a3728;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #d8c4ae;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fff;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #c08552;
+  box-shadow: 0 0 0 3px rgba(192, 133, 82, 0.25);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.radio-group {
+  display: flex;
+  gap: 25px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.radio-label input {
+  width: auto;
+}
+
+.error {
+  display: block;
+  color: #d32f2f;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  min-height: 18px;
+}
+
+/* Food Grid */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.food-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fdf1e6;
+  border: 2px solid #eddcc8;
+  border-radius: 12px;
+  padding: 14px 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  font-weight: normal;
+}
+
+.food-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(192, 133, 82, 0.3);
+  border-color: #c08552;
+}
+
+.food-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-bottom: 6px;
+  accent-color: #c08552;
+}
+
+.food-item:has(input:checked) {
+  background: #f2c299;
+  border-color: #a67c52;
+}
+
+.food-name {
+  font-weight: 600;
+  color: #4a3728;
+}
+
+.food-price {
+  color: #a67c52;
+  font-weight: bold;
+  margin-top: 3px;
+}
+
+/* Button */
+.btn-order {
+  width: 100%;
+  padding: 14px;
+  background: #6f4e37;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.15s ease;
+  margin-top: 10px;
+}
+
+.btn-order:hover {
+  background: #a67c52;
+  transform: translateY(-2px);
+}
+
+.btn-order:active {
+  transform: translateY(0);
+}
+
+/* Order Result */
+.order-result {
+  margin-top: 25px;
+  background: #eaf7ea;
+  border: 2px solid #4caf50;
+  border-radius: 10px;
+  padding: 20px;
+  color: #2e5c2e;
+}
+
+.order-result h2 {
+  color: #2e7d32;
+  margin-bottom: 12px;
+}
+
+.order-result p {
+  margin: 6px 0;
+}
+
+.order-result ul {
+  margin: 8px 0 8px 20px;
+}
+
+.order-result .total {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-top: 10px;
+  color: #1b5e20;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .form-container {
+    padding: 25px 20px;
+  }
+
+  .food-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .radio-group {
+    gap: 15px;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .food-grid {
+    grid-template-columns: 1fr;
+  }
+}
